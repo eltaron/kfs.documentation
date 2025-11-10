@@ -1,0 +1,18 @@
+@model Microsoft.AspNetCore.Identity.IdentityRole
+
+@{
+  ViewData["Title"] = "تفاصيل الدور";
+}
+
+<h2>تفاصيل الدور</h2>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <h5>اسم الدور: @Model.Name</h5>
+    <p>معرّف الدور (ID): @Model.Id</p>
+    <p>الدور Normalized: @Model.NormalizedName</p>
+  </div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">تعديل</a>
+<a asp-action="Index" class="btn btn-secondary">رجوع إلى القائمة</a>

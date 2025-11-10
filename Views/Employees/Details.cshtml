@@ -1,0 +1,207 @@
+@model AspnetCoreMvcFull.ViewModels.EmployeeDetailsViewModel
+
+@{
+  ViewData["Title"] = $"ملف الموظف: {Model.Employee.FullName}";
+}
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <div>
+      <h4 class="mb-0">ملف الموظف: <strong>@Model.Employee.FullName</strong></h4>
+      <small class="text-muted">@Model.Employee.JobTitle?.Name - @Model.Employee.Department?.Name</small>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">
+      <i class="bx bx-arrow-back me-1"></i> رجوع إلى القائمة
+    </a>
+  </div>
+
+  <div class="card-body">
+    <!-- شريط التبويبات -->
+    <ul class="nav nav-tabs nav-fill" id="employeeDetailsTabs" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" id="basic-tab" data-bs-toggle="tab"
+          data-bs-target="#basic" type="button">البيانات الأساسية</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="job-tab" data-bs-toggle="tab"
+          data-bs-target="#job" type="button">البيانات الوظيفية</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="financial-tab" data-bs-toggle="tab"
+          data-bs-target="#financial" type="button">البيانات المالية</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="dev-tab" data-bs-toggle="tab"
+          data-bs-target="#dev" type="button">التطوير والتقييم</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="attachments-tab" data-bs-toggle="tab"
+          data-bs-target="#attachments" type="button">المرفقات</button></li>
+    </ul>
+
+    <!-- محتوى التبويبات -->
+    <div class="tab-content pt-4">
+
+      <!-- 1. البيانات الأساسية -->
+      <div class="tab-pane fade show active" id="basic" role="tabpanel">
+        <dl class="row">
+          <dt class="col-sm-3">الرقم القومي</dt>
+          <dd class="col-sm-9">@(Model.Employee.NationalId ?? "—")</dd>
+          <dt class="col-sm-3">تاريخ الميلاد</dt>
+          <dd class="col-sm-9">@Model.Employee.DateOfBirth.ToString("yyyy-MM-dd")</dd>
+          <dt class="col-sm-3">الجنس</dt>
+          <dd class="col-sm-9">@(Model.Employee.Gender ?? "—")</dd>
+          <dt class="col-sm-3">رقم الهاتف</dt>
+          <dd class="col-sm-9">@(Model.Employee.PhoneNumber ?? "—")</dd>
+          <dt class="col-sm-3">البريد الشخصي</dt>
+          <dd class="col-sm-9">@(Model.Employee.PersonalEmail ?? "—")</dd>
+          <dt class="col-sm-3">العنوان</dt>
+          <dd class="col-sm-9">@(Model.Employee.Address ?? "—")</dd>
+        </dl>
+      </div>
+
+      <!-- 2. البيانات الوظيفية -->
+      <div class="tab-pane fade" id="job" role="tabpanel">
+        <dl class="row">
+          <dt class="col-sm-3">الكود الوظيفي</dt>
+          <dd class="col-sm-9">@(Model.Employee.EmployeeCode ?? "—")</dd>
+          <dt class="col-sm-3">الرقم التأميني</dt>
+          <dd class="col-sm-9">@(Model.Employee.SocialInsuranceNumber ?? "—")</dd>
+          <dt class="col-sm-3">تاريخ التعيين</dt>
+          <dd class="col-sm-9">@Model.Employee.HireDate.ToString("yyyy-MM-dd")</dd>
+          <dt class="col-sm-3">الحالة</dt>
+          <dd class="col-sm-9">@if(Model.Employee.IsActive){
+          <span class="badge bg-success">نشط</span>
+                    }else
+          {
+
+            <span
+                class="badge bg-danger">غير نشط</span>
+          }
+</dd>
+        </dl>
+
+        <!-- ============ قسم إدارة حساب النظام (الجزء المضاف) ============ -->
+        @if (User.IsInRole("Admin"))
+        {
+          <hr class="my-4" />
+          <h5 class="fw-bold text-primary">إدارة حساب النظام</h5>
+          <dl class="row">
+            <dt class="col-sm-3">حالة الحساب</dt>
+            <dd class="col-sm-9">
+              @if (string.IsNullOrEmpty(Model.Employee.ApplicationUserId))
+              {
+                <span class="text-danger fw-bold"><i class="bx bx-x-circle me-1"></i>لا يوجد حساب دخول مرتبط بهذا
+                  الموظف.</span>
+              }
+              else
+              {
+                <span class="text-success fw-bold"><i class="bx bx-check-circle me-1"></i>يوجد حساب دخول مرتبط.</span>
+              }
+            </dd>
+          </dl>
+
+          <div class="mt-2">
+            @if (string.IsNullOrEmpty(Model.Employee.ApplicationUserId))
+            {
+              <a asp-controller="Users" asp-action="CreateForEmployee" asp-route-employeeId="@Model.Employee.Id"
+                class="btn btn-primary">
+                <i class="bx bx-user-plus me-1"></i> إنشاء حساب دخول
+              </a>
+            }
+            else
+            {
+              <a asp-controller="Users" asp-action="ManageRoles" asp-route-id="@Model.Employee.ApplicationUserId"
+                class="btn btn-info">
+                <i class="bx bx-shield-quarter me-1"></i> تعديل الصلاحيات
+              </a>
+              @*<a href="#" class="btn btn-warning ms-2">إعادة تعيين كلمة المرور</a>*@
+            }
+          </div>
+        }
+        <!-- ============ نهاية قسم إدارة حساب النظام ============ -->
+
+      </div>
+
+      <!-- 3. البيانات المالية -->
+      <div class="tab-pane fade" id="financial" role="tabpanel">
+        @if (Model.SalaryDetail != null)
+        {
+          <h5 class="text-primary fw-bold">الاستحقاقات</h5>
+          <dl class="row mb-4">
+            <dt class="col-sm-3">الأجر الأساسي</dt>
+            <dd class="col-sm-9">@Model.SalaryDetail.BasicSalary.ToString("N2")</dd>
+            <dt class="col-sm-3">مجموع البدلات</dt>
+            <dd class="col-sm-9">@((Model.SalaryDetail.HousingAllowance + Model.SalaryDetail.TransportationAllowance +
+                          Model.SalaryDetail.OtherAllowances).ToString("N2"))</dd>
+          </dl>
+          <hr />
+          <h5 class="text-danger fw-bold">الاستقطاعات</h5>
+          <dl class="row">
+            <dt class="col-sm-3">تأمينات وضرائب</dt>
+            <dd class="col-sm-9">@((Model.SalaryDetail.SocialInsuranceDeduction +
+                          Model.SalaryDetail.TaxDeduction).ToString("N2"))</dd>
+            <dt class="col-sm-3">مجموع الأقساط</dt>
+            <dd class="col-sm-9">@((Model.SalaryDetail.UnpaidLeaveInstallment +
+                          Model.SalaryDetail.PreviousPeriodInstallment + Model.SalaryDetail.ReplacementInstallment).ToString("N2"))
+            </dd>
+            <dt class="col-sm-3">استقطاعات أخرى</dt>
+            <dd class="col-sm-9">@((Model.SalaryDetail.RevenueDeduction + Model.SalaryDetail.CreditorsDeduction +
+                          Model.SalaryDetail.OtherDeductions).ToString("N2"))</dd>
+          </dl>
+        }
+        else
+        {
+
+          <div class="alert alert-warning">لا توجد بيانات مالية مسجلة لهذا الموظف.</div>
+        }
+      </div>
+
+      <!-- 4. التطوير والتقييم -->
+      <div class="tab-pane fade" id="dev" role="tabpanel">
+        <dl class="row">
+          <dt class="col-sm-3">الوظائف السابقة</dt>
+          <dd class="col-sm-9">
+            <pre>@(string.IsNullOrWhiteSpace(Model.Employee.PreviousJobs) ? "—" : Model.Employee.PreviousJobs)</pre>
+          </dd>
+          <dt class="col-sm-3">الدورات التدريبية</dt>
+          <dd class="col-sm-9">
+            <pre>@(string.IsNullOrWhiteSpace(Model.Employee.TrainingCourses) ? "—" : Model.Employee.TrainingCourses)</pre>
+          </dd>
+          <dt class="col-sm-3">أهم الإنجازات</dt>
+          <dd class="col-sm-9">
+            <pre>@(string.IsNullOrWhiteSpace(Model.Employee.Achievements) ? "—" : Model.Employee.Achievements)</pre>
+          </dd>
+          <dt class="col-sm-3">آخر تقرير كفاءة</dt>
+          <dd class="col-sm-9">@(Model.Employee.LastPerformanceReport ?? "—")</dd>
+        </dl>
+      </div>
+
+      <!-- 5. المرفقات -->
+      <div class="tab-pane fade" id="attachments" role="tabpanel">
+        @if (Model.Employee.Attachments.Any())
+        {
+          <ul class="list-group">
+            @foreach (var att in Model.Employee.Attachments)
+            {
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div><i class="bx bx-file me-2"></i>@att.FileName <small
+                    class="text-muted ms-3">(@att.UploadDate.ToShortDateString())</small></div>
+                <a asp-action="DownloadAttachment" asp-route-id="@att.Id" class="btn btn-sm btn-outline-primary"><i
+                    class="bx bx-download me-1"></i> تحميل</a>
+              </li>
+            }
+          </ul>
+        }
+        else
+        {
+
+          <div class="alert alert-warning">لا يوجد مرفقات لهذا الموظف.</div>
+        }
+      </div>
+    </div>
+
+    <div class="mt-4 pt-3 border-top text-end">
+      <a asp-action="Edit" asp-route-id="@Model.Employee.Id" class="btn btn-primary">
+        <i class="bx bx-edit me-1"></i> تعديل
+      </a>
+      @if (User.IsInRole("Admin"))
+      {
+        <a asp-action="Delete" asp-route-id="@Model.Employee.Id" class="btn btn-danger ms-2">
+          <i class="bx bx-trash me-1"></i> حذف
+        </a>
+      }
+    </div>
+  </div>
+</div>

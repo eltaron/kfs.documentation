@@ -1,0 +1,114 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+  var currentUser = await UserManager.GetUserAsync(User);
+  var displayName = currentUser?.UserName ?? "مستخدم";
+
+  string initials = "م";
+  if (!string.IsNullOrWhiteSpace(displayName))
+  {
+    var parts = displayName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    if (parts.Length == 1)
+    {
+      // خذ أول حرفين من الاسم أو أول حرف لو الاسم قصير
+      initials = displayName.Length >= 2
+      ? displayName.Substring(0, 2).ToUpper()
+      : displayName.Substring(0, 1).ToUpper();
+    }
+    else
+    {
+      // خذ أول حرف من أول كلمتين
+      initials = (parts[0][0].ToString() + parts[1][0].ToString()).ToUpper();
+    }
+  }
+}
+<div dir="ltr" class="w-100">
+  <div class="layout-menu-toggle navbar-nav align-items-xl-center ms-3 ms-xl-0 d-xl-none">
+    <a class="nav-item nav-link px-0 ms-xl-4" href="javascript:void(0)">
+      <i class="bx bx-menu bx-sm"></i>
+    </a>
+  </div>
+
+  <div class="navbar-nav-right d-flex align-items-center justify-content-end w-100" id="navbar-collapse">
+
+    <ul class="navbar-nav flex-row align-items-center me-auto">
+
+      <!-- قائمة المستخدم -->
+      <li class="nav-item navbar-dropdown dropdown-user dropdown">
+        <a class="nav-link dropdown-toggle hide-arrow" href="#" data-bs-toggle="dropdown">
+          <div class="avatar avatar-online">
+            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold"
+              style="width:40px; height:40px;">
+              @initials
+            </div>
+          </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end text-end" style="left: -22px;">
+          <li>
+            <a class="dropdown-item" href="#">
+              <div class="d-flex align-items-center justify-content-end" dir="ltr">
+                <div class="flex-grow-1 me-3">
+                  <span class="fw-semibold d-block">@displayName</span>
+                  <small class="text-muted">مستخدم</small>
+                </div>
+                <div class="flex-shrink-0">
+                  <div
+                    class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold"
+                    style="width:40px; height:40px;">
+                    @initials
+                  </div>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <div class="dropdown-divider"></div>
+          </li>
+
+          <li>
+            <a class="dropdown-item" asp-area="" asp-controller="Auth" asp-action="Profile"><i
+                class="bx bx-user me-2"></i> الملف
+              الشخصي</a>
+          </li>
+
+          <li>
+            <form asp-controller="Auth" asp-action="Logout" method="post" class="dropdown-item p-0">
+              <button type="submit" class="btn btn-link dropdown-item justify-content-start text-end w-100">
+                <i class="bx bx-power-off me-2"></i> تسجيل الخروج
+              </button>
+            </form>
+          </li>
+        </ul>
+      </li>
+
+      <!-- أيقونة الإشعارات -->
+      <li class="nav-item dropdown me-3">
+        <a class="nav-link position-relative" style="line-height: 0;" href="#" id="notificationsDropdown"
+          data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bx bx-bell bx-sm" style="    font-size: 25px;"></i>
+          <span class="position-absolute  start-100 translate-middle badge rounded-pill bg-danger">
+            3
+            <span class="visually-hidden">إشعارات جديدة</span>
+          </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationsDropdown"
+          style="left: -79px;min-width: 260px;">
+          <li class="dropdown-header fw-bold text-center">الإشعارات</li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li><a class="dropdown-item" href="#">🟢 تمت إضافة مستخدم جديد</a></li>
+          <li><a class="dropdown-item" href="#">🔵 تحديث في النظام</a></li>
+          <li><a class="dropdown-item" href="#">🟡 لديك رسالة جديدة</a></li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li><a class="dropdown-item text-center text-primary" href="#">عرض الكل</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>

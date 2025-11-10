@@ -1,0 +1,114 @@
+@model AspnetCoreMvcFull.ViewModels.UserProfileViewModel
+
+@{
+  ViewData["Title"] = "الملف الشخصي";
+}
+
+<style>
+  /* يمكنك نقل هذا الـ style إلى ملف CSS الخاص بك */
+  .profile-header {
+    position: relative;
+  }
+
+  .profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+    margin-top: -60px;
+  }
+</style>
+
+<div class="row justify-content-center mt-4">
+  <div class="col-md-10">
+
+    <!-- Header -->
+    <div class="card mb-4 profile-header">
+      <div class="card-body text-center p-0">
+        <div class="p-4 bg-primary rounded-top"></div>
+        <img src="~/img/logo.gif" alt="صورة المستخدم" class="profile-avatar mb-3 bg-white" />
+        <h4 class="mb-1">@Model.UserName</h4>
+        <p class="text-muted">
+          @string.Join(", ", Model.Roles)
+        </p>
+      </div>
+    </div>
+
+    <!-- Content with Tabs -->
+    <div class="card">
+      <div class="card-header border-bottom">
+        <ul class="nav nav-pills" role="tablist">
+          <li class="nav-item">
+            <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab"
+              data-bs-target="#profile-info">
+              <i class="bx bx-user me-1"></i> الملف الشخصي
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#security">
+              <i class="bx bx-lock-alt me-1"></i> الأمان
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div class="card-body">
+        <div class="tab-content">
+
+          <!-- Profile Info Tab -->
+          <div class="tab-pane fade show active" id="profile-info" role="tabpanel">
+            <h5 class="card-title">بيانات الحساب</h5>
+            <p class="card-text">المعلومات الأساسية المرتبطة بحسابك.</p>
+            <dl class="row">
+              <dt class="col-sm-3">اسم المستخدم</dt>
+              <dd class="col-sm-9">@Model.UserName</dd>
+
+              <dt class="col-sm-3">البريد الإلكتروني</dt>
+              <dd class="col-sm-9">@Model.Email</dd>
+
+              @if (Model.EmployeeProfile != null)
+              {
+                <dt class="col-sm-3">الاسم الكامل</dt>
+                <dd class="col-sm-9">@Model.EmployeeProfile.FullName</dd>
+
+                <dt class="col-sm-3">القسم</dt>
+                <dd class="col-sm-9">@(Model.EmployeeProfile.Department?.Name ?? "—")</dd>
+
+                <dt class="col-sm-3">المسمى الوظيفي</dt>
+                <dd class="col-sm-9">@(Model.EmployeeProfile.JobTitle?.Name ?? "—")</dd>
+              }
+            </dl>
+          </div>
+
+          <!-- Security Tab -->
+          <div class="tab-pane fade" id="security" role="tabpanel">
+            <h5 class="card-title">تغيير كلمة المرور</h5>
+            <form asp-action="ChangePassword" method="post">
+              <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="currentPassword" class="form-label">كلمة المرور الحالية</label>
+                  <input type="password" id="currentPassword" name="currentPassword" class="form-control"
+                    placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" required />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="newPassword" class="form-label">كلمة المرور الجديدة</label>
+                  <input type="password" id="newPassword" name="newPassword" class="form-control"
+                    placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" required />
+                </div>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

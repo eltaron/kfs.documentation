@@ -1,0 +1,91 @@
+@model AspnetCoreMvcFull.Models.LoginViewModel
+
+@{
+  Layout = "_BlankLayout";
+  ViewData["Title"] = "تسجيل الدخول - النظام";
+}
+
+@section PageStyles {
+  <link rel="stylesheet" href="~/vendor/css/pages/page-auth.css" />
+}
+
+<div class="container-xxl">
+  <div class="authentication-wrapper authentication-basic container-p-y">
+    <div class="authentication-inner">
+      <!-- تسجيل الدخول -->
+      <div class="card px-sm-6 px-0">
+        <div class="card-body">
+
+          <!-- الشعار -->
+          <div class="app-brand justify-content-center">
+            <a asp-controller="Home" asp-action="Index" class="app-brand-link gap-2">
+              <span class="app-brand-logo demo">
+                <img src="~/img/logo.gif" alt="Logo" width="100" />
+              </span>
+            </a>
+          </div>
+
+          <p class="mb-6 text-center">من فضلك قم بتسجيل الدخول إلى حسابك للمتابعة</p>
+
+          <!-- 🔔 هنا مكان عرض رسائل الخطأ -->
+          @if (TempData["ErrorMessage"] != null)
+          {
+            <div class="alert alert-danger text-center">@TempData["ErrorMessage"]</div>
+          }
+          @if (TempData["SuccessMessage"] != null)
+          {
+            <div class="alert alert-success text-center">@TempData["SuccessMessage"]</div>
+          }
+          @if (!ViewData.ModelState.IsValid)
+          {
+            <div class="alert alert-danger">
+              @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+              {
+                <div>@error.ErrorMessage</div>
+              }
+            </div>
+          }
+
+          <form id="formAuthentication" class="mb-6" asp-action="Login" asp-controller="Auth" method="POST">
+            <div class="mb-6">
+              <label for="email" class="form-label">البريد الإلكتروني أو اسم المستخدم</label>
+              <input type="text" class="form-control" id="email" name="EmailOrUsername"
+                placeholder="أدخل بريدك الإلكتروني أو اسم المستخدم" autofocus />
+            </div>
+
+            <div class="mb-6 form-password-toggle">
+              <label class="form-label" for="password">كلمة المرور</label>
+              <div class="input-group input-group-merge">
+                <input type="password" id="password" class="form-control" name="Password" placeholder="••••••••••••"
+                  aria-describedby="password" />
+                <span class="input-group-text cursor-pointer"><i class="icon-base bx bx-hide"></i></span>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <div class="d-flex justify-content-between">
+                <div class="form-check mb-0">
+                  <input asp-for="RememberMe" class="form-check-input" type="checkbox" id="remember-me" />
+                  <label class="form-check-label" for="remember-me">تذكرني</label>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <button class="btn btn-info d-grid w-100" type="submit">تسجيل الدخول</button>
+            </div>
+          </form>
+
+          <p class="text-center">
+            <span>ليس لديك حساب؟</span>
+            <a asp-controller="Auth" asp-action="Register">
+              <span>إنشاء حساب جديد</span>
+            </a>
+          </p>
+        </div>
+      </div>
+      <!-- /تسجيل الدخول -->
+    </div>
+  </div>
+</div>

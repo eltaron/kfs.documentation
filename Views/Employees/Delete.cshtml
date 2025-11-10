@@ -1,0 +1,58 @@
+@model AspnetCoreMvcFull.Models.Employee
+
+@{
+  ViewData["Title"] = "حذف الموظف";
+}
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center bg-danger text-white">
+    <h4 class="mb-0">تأكيد حذف الموظف</h4>
+    <a asp-action="Index" class="btn btn-light">
+      <i class="bx bx-arrow-back"></i> رجوع إلى القائمة
+    </a>
+  </div>
+
+  <div class="card-body">
+    <h5>هل أنت متأكد أنك تريد حذف هذا الموظف؟</h5>
+    <hr />
+
+    <dl class="row">
+      <dt class="col-sm-3">الاسم الكامل</dt>
+      <dd class="col-sm-9">@Model.FullName</dd>
+
+      <dt class="col-sm-3">الرقم الوظيفي</dt>
+      <dd class="col-sm-9">@Model.EmployeeCode</dd>
+
+      <dt class="col-sm-3">الإدارة</dt>
+      <dd class="col-sm-9">@Model.Department?.Name</dd>
+
+      <dt class="col-sm-3">المسمى الوظيفي</dt>
+      <dd class="col-sm-9">@Model.JobTitle?.Name</dd>
+
+      <dt class="col-sm-3">رقم الهاتف</dt>
+      <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+      <dt class="col-sm-3">الحالة</dt>
+      <dd class="col-sm-9">
+        @if (Model.IsActive)
+        {
+          <span class="badge bg-success">نشط</span>
+        }
+        else
+        {
+          <span class="badge bg-danger">غير نشط</span>
+        }
+      </dd>
+    </dl>
+
+    <form asp-action="DeleteConfirmed" method="post" class="mt-4">
+      <input type="hidden" asp-for="Id" />
+      <button type="submit" class="btn btn-danger">
+        <i class="bx bx-trash"></i> حذف الموظف
+      </button>
+      <a asp-action="Index" class="btn btn-secondary ms-2">
+        <i class="bx bx-x"></i> إلغاء
+      </a>
+    </form>
+  </div>
+</div>

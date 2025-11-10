@@ -1,0 +1,33 @@
+@model AspnetCoreMvcFull.Models.JobTitle
+
+@{
+  ViewData["Title"] = "تفاصيل المسمى الوظيفي";
+}
+
+
+
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">تفاصيل المسمى الوظيفي</h4>
+    <a asp-action="Index" class="btn btn-secondary">
+      <i class="bx bx-arrow-back"></i> رجوع
+    </a>
+  </div>
+
+  <div class="card-body">
+    <div class="mb-3">
+      <h5 class="text-muted">اسم المسمى الوظيفي:</h5>
+      <p class="fw-bold fs-5">@Model.Name</p>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+    <i class="bx bx-edit"></i> تعديل
+  </a>
+  <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+    <i class="bx bx-list-ul"></i> عرض الكل
+  </a>
+</div>

@@ -1,0 +1,27 @@
+@model Microsoft.AspNetCore.Identity.IdentityUser
+
+@{
+  ViewData["Title"] = "تفاصيل المستخدم";
+}
+
+<div class="card">
+  <div class="card-header">
+    <h4 class="mb-0">تفاصيل المستخدم</h4>
+  </div>
+
+  <div class="card-body">
+    <dl class="row">
+      <dt class="col-sm-3">اسم المستخدم</dt>
+      <dd class="col-sm-9">@Model.UserName</dd>
+
+      <dt class="col-sm-3">البريد الإلكتروني</dt>
+      <dd class="col-sm-9">@Model.Email</dd>
+
+      <dt class="col-sm-3">معرّف المستخدم</dt>
+      <dd class="col-sm-9">@Model.Id</dd>
+    </dl>
+
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">تعديل</a>
+    <a asp-action="Index" class="btn btn-secondary mt-3">رجوع</a>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+@model AspnetCoreMvcFull.Models.JobTitle
+
+@{
+  ViewData["Title"] = "إضافة مسمى وظيفي جديد";
+}
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">إضافة مسمى وظيفي جديد</h4>
+    <a asp-action="Index" class="btn btn-secondary">
+      <i class="bx bx-arrow-back"></i> رجوع
+    </a>
+  </div>
+
+  <div class="card-body">
+    <form asp-action="Create" method="post">
+      <div class="form-group">
+        <label asp-for="Name" class="form-label"> المسمي الوظيفي </label>
+        <input asp-for="Name" class="form-control" placeholder="أدخل اسم المسمي الوظيفي" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+      </div>
+
+      <div class="mt-4">
+        <button type="submit" class="btn btn-primary">حفظ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

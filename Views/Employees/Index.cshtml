@@ -1,0 +1,92 @@
+@model IEnumerable<AspnetCoreMvcFull.Models.Employee>
+
+@{
+  ViewData["Title"] = "إدارة الموظفين";
+}
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">قائمة الموظفين</h4>
+    <a asp-action="Create" class="btn btn-primary">
+      <i class="bx bx-plus me-1"></i> إضافة موظف جديد
+    </a>
+  </div>
+
+  <div class="card-body">
+    @if (Model != null && Model.Any())
+    {
+      <div class="table-responsive text-nowrap">
+        <table class="table table-striped table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>الاسم</th>
+              <th>الكود</th>
+              <th>الإدارة</th>
+              <th>المسمى الوظيفي</th>
+              <th>رقم الهاتف</th>
+              <th class="text-center">الحالة</th>
+              <th class="text-center">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody class="table-border-bottom-0">
+            @foreach (var emp in Model)
+            {
+              <tr>
+                <td><strong>@emp.FullName</strong></td>
+                <td>@(emp.EmployeeCode ?? "—")</td>
+                <td>@(emp.Department?.Name ?? "غير محدد")</td>
+                <td>@(emp.JobTitle?.Name ?? "غير محدد")</td>
+                <td>@(emp.PhoneNumber ?? "—")</td>
+                <td class="text-center">
+                  @if (emp.IsActive)
+                  {
+                    <span class="badge bg-label-success">نشط</span>
+                  }
+                  else
+                  {
+                    <span class="badge bg-label-danger">غير نشط</span>
+                  }
+                </td>
+                <td class="text-center">
+                  <div class="btn-group" role="group">
+                    <a asp-action="Edit" asp-route-id="@emp.Id" class="btn  btn-outline-primary"
+                      title="تعديل بيانات الموظف">
+                      <i class="bx bx-edit"></i>
+                    </a>
+                    <a asp-action="Details" asp-route-id="@emp.Id" class="btn  btn-outline-info"
+                      title="عرض التفاصيل الكاملة">
+                      <i class="bx bx-show"></i>
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                      <a asp-action="Delete" asp-route-id="@emp.Id" class="btn  btn-outline-danger" title="حذف الموظف">
+                        <i class="bx bx-trash"></i>
+                      </a>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    else
+    {
+      <div class="alert alert-warning text-center" role="alert">
+        <h5 class="alert-heading">لا توجد بيانات</h5>
+        <p class="mb-0">
+          @if (User.IsInRole("Admin"))
+          {
+            <span>لا يوجد أي موظفين في النظام حالياً. يمكنك البدء بإضافة موظف جديد.</span>
+          }
+          else
+          {
+            <span>لا يوجد أي موظفين مسجلين في إدارتك حالياً.</span>
+          }
+        </p>
+      </div>
+    }
+  </div>
+</div>

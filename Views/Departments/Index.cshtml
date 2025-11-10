@@ -1,0 +1,54 @@
+@model IEnumerable<AspnetCoreMvcFull.Models.Department>
+
+@{
+  ViewData["Title"] = "إدارة الإدارات";
+}
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">قائمة الإدارات</h4>
+    <a asp-action="Create" class="btn btn-primary">
+      <i class="bx bx-plus"></i> إضافة إدارة جديدة
+    </a>
+  </div>
+
+  <div class="card-body">
+    <table class="table table-striped table-bordered">
+      <thead class="table-light">
+        <tr>
+          <th>اسم الإدارة</th>
+          <th style="width: 150px;">إجراءات</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (Model != null && Model.Any())
+        {
+          foreach (var dep in Model)
+          {
+            <tr>
+              <td>@dep.Name</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <a asp-action="Edit" asp-route-id="@dep.Id" class="btn  btn-outline-primary" title="تعديل">
+                    <i class="bx bx-edit"></i>
+                  </a>
+
+                  <a asp-action="Delete" asp-route-id="@dep.Id" class="btn  btn-outline-danger" title="حذف">
+                    <i class="bx bx-trash"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+        else
+        {
+          <tr>
+            <td colspan="2" class="text-center text-muted">لا توجد إدارات مضافة بعد.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

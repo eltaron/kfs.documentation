@@ -1,0 +1,59 @@
+@using Microsoft.AspNetCore.Identity
+@{
+  ViewData["Title"] = "إنشاء حساب دخول";
+  var employeeId = ViewData["EmployeeId"];
+  var employeeName = ViewData["EmployeeName"];
+  var roles = ViewData["Roles"] as List<IdentityRole>;
+}
+
+<div class="card">
+  <div class="card-header">
+    <h4 class="mb-0">إنشاء حساب دخول للموظف: <strong>@employeeName</strong></h4>
+  </div>
+  <div class="card-body">
+    <form asp-action="CreateForEmployee" method="post">
+      <input type="hidden" name="employeeId" value="@employeeId" />
+      <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="userName" class="form-label">اسم المستخدم</label>
+          <input name="userName" id="userName" class="form-control" placeholder="يفضل أن يكون بالإنجليزية" required />
+        </div>
+        <div class="col-md-6">
+          <label for="email" class="form-label">البريد الإلكتروني</label>
+          <input name="email" id="email" type="email" class="form-control" required />
+        </div>
+        <div class="col-md-6">
+          <label for="password" class="form-label">كلمة المرور</label>
+          <input name="password" id="password" type="password" class="form-control" required />
+        </div>
+        <div class="col-md-6">
+          <label for="role" class="form-label">الصلاحية (الدور)</label>
+          <select name="role" id="role" class="form-select" required>
+            <option value="">-- اختر الصلاحية --</option>
+            @if (roles != null)
+            {
+              @foreach (var role in roles)
+              {
+                <option value="@role.Name">@role.Name</option>
+              }
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-top text-end">
+        <a asp-controller="Employees" asp-action="Details" asp-route-id="@employeeId"
+          class="btn btn-secondary">إلغاء</a>
+        <button type="submit" class="btn btn-primary">
+          <i class="bx bx-user-plus me-1"></i> إنشاء الحساب
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

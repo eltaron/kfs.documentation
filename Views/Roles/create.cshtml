@@ -1,0 +1,24 @@
+@model Microsoft.AspNetCore.Identity.IdentityRole
+
+@{
+  ViewData["Title"] = "إضافة دور جديد";
+}
+
+<h2>إضافة دور جديد</h2>
+
+<form asp-action="Create" method="post">
+  <div class="mb-3">
+    <label asp-for="Name" class="form-label">اسم الدور</label>
+    <input asp-for="Name" class="form-control" placeholder="أدخل اسم الدور" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+  </div>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-success">حفظ</button>
+    <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+  </div>
+</form>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

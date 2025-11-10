@@ -1,0 +1,127 @@
+@model AspnetCoreMvcFull.ViewModels.CreateEmployeeViewModel
+
+@{
+    ViewData["Title"] = "إضافة ملف موظف جديد";
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">إضافة ملف موظف جديد</h4>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bx bx-arrow-back me-1"></i> رجوع إلى القائمة
+        </a>
+    </div>
+
+    <div class="card-body">
+        <!-- !! مهم جداً لرفع الملفات !! -->
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <!-- شريط التبويبات -->
+            <ul class="nav nav-tabs nav-fill" id="employeeTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="basic-info-tab" data-bs-toggle="tab" data-bs-target="#basic-info" type="button" role="tab">1. البيانات الأساسية</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="job-info-tab" data-bs-toggle="tab" data-bs-target="#job-info" type="button" role="tab">2. البيانات الوظيفية</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="financial-info-tab" data-bs-toggle="tab" data-bs-target="#financial-info" type="button" role="tab">3. البيانات المالية</button>
+                </li>
+                 <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="dev-info-tab" data-bs-toggle="tab" data-bs-target="#dev-info" type="button" role="tab">4. التطوير والتقييم</button>
+                </li>
+                 <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="attachments-tab" data-bs-toggle="tab" data-bs-target="#attachments" type="button" role="tab">5. المرفقات</button>
+                </li>
+            </ul>
+
+            <!-- محتوى التبويبات -->
+            <div class="tab-content pt-4" id="employeeTabsContent">
+
+                <!-- ======== 1. البيانات الأساسية ======== -->
+                <div class="tab-pane fade show active" id="basic-info" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+                        <div class="col-md-6"><label asp-for="NationalId" class="form-label">الرقم القومي</label><input asp-for="NationalId" class="form-control" /><span asp-validation-for="NationalId" class="text-danger"></span></div>
+                        <div class="col-md-6"><label asp-for="DateOfBirth" class="form-label">تاريخ الميلاد</label><input asp-for="DateOfBirth" type="date" class="form-control" /><span asp-validation-for="DateOfBirth" class="text-danger"></span></div>
+                        <div class="col-md-6"><label asp-for="Gender" class="form-label">الجنس</label><select asp-for="Gender" class="form-select"><option value="">-- اختر --</option><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option></select></div>
+                        <div class="col-md-6"><label asp-for="PhoneNumber" class="form-label">رقم الهاتف</label><input asp-for="PhoneNumber" class="form-control" /><span asp-validation-for="PhoneNumber" class="text-danger"></span></div>
+                        <div class="col-md-6"><label asp-for="PersonalEmail" class="form-label">البريد الشخصي</label><input asp-for="PersonalEmail" type="email" class="form-control" /><span asp-validation-for="PersonalEmail" class="text-danger"></span></div>
+                        <div class="col-12"><label asp-for="Address" class="form-label">العنوان</label><textarea asp-for="Address" class="form-control" rows="2"></textarea></div>
+                    </div>
+                </div>
+
+                <!-- ======== 2. البيانات الوظيفية ======== -->
+                <div class="tab-pane fade" id="job-info" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label asp-for="EmployeeCode" class="form-label">الكود الوظيفي</label><input asp-for="EmployeeCode" class="form-control" /><span asp-validation-for="EmployeeCode" class="text-danger"></span></div>
+                        <div class="col-md-6"><label asp-for="SocialInsuranceNumber" class="form-label">الرقم التأميني</label><input asp-for="SocialInsuranceNumber" class="form-control" /><span asp-validation-for="SocialInsuranceNumber" class="text-danger"></span></div>
+                        <div class="col-md-6"><label asp-for="HireDate" class="form-label">تاريخ التعيين</label><input asp-for="HireDate" type="date" class="form-control" /></div>
+                        <div class="col-md-6"><label asp-for="IsActive" class="form-label">حالة الموظف</label><select asp-for="IsActive" class="form-select"><option value="true">نشط</option><option value="false">غير نشط</option></select></div>
+                        <div class="col-md-6"><label asp-for="DepartmentId" class="form-label">الإدارة</label><select asp-for="DepartmentId" class="form-select" asp-items="@(new SelectList(ViewData["Departments"] as List<Department>, "Id", "Name"))"><option value="">-- اختر --</option></select><span asp-validation-for="DepartmentId" class="text-danger"></span></div>
+                        <div class="col-md-6"><label asp-for="JobTitleId" class="form-label">المسمى الوظيفي</label><select asp-for="JobTitleId" class="form-select" asp-items="@(new SelectList(ViewData["JobTitles"] as List<JobTitle>, "Id", "Name"))"><option value="">-- اختر --</option></select><span asp-validation-for="JobTitleId" class="text-danger"></span></div>
+                    </div>
+                </div>
+
+                <!-- ======== 3. البيانات المالية ======== -->
+                <div class="tab-pane fade" id="financial-info" role="tabpanel">
+                    <h5 class="text-primary fw-bold">الاستحقاقات</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3"><label asp-for="BasicSalary" class="form-label">الأجر الأساسي</label><input asp-for="BasicSalary" type="number" step="0.01" class="form-control" /><span asp-validation-for="BasicSalary" class="text-danger"></span></div>
+                        <div class="col-md-3"><label asp-for="HousingAllowance" class="form-label">بدل السكن</label><input asp-for="HousingAllowance" type="number" step="0.01" class="form-control" /></div>
+                        <div class="col-md-3"><label asp-for="TransportationAllowance" class="form-label">بدل الانتقال</label><input asp-for="TransportationAllowance" type="number" step="0.01" class="form-control" /></div>
+                        <div class="col-md-3"><label asp-for="OtherAllowances" class="form-label">بدلات أخرى</label><input asp-for="OtherAllowances" type="number" step="0.01" class="form-control" /></div>
+                    </div>
+                    <hr />
+                    <h5 class="text-danger fw-bold">الاستقطاعات</h5>
+                    <div class="row g-3">
+                         <div class="col-md-4"><label asp-for="SocialInsuranceDeduction" class="form-label">خصم تأمينات</label><input asp-for="SocialInsuranceDeduction" type="number" step="0.01" class="form-control" /></div>
+                         <div class="col-md-4"><label asp-for="TaxDeduction" class="form-label">خصم ضرائب</label><input asp-for="TaxDeduction" type="number" step="0.01" class="form-control" /></div>
+                         <div class="col-md-4"><label asp-for="OtherDeductions" class="form-label">خصومات أخرى</label><input asp-for="OtherDeductions" type="number" step="0.01" class="form-control" /></div>
+                         <div class="col-md-4"><label asp-for="UnpaidLeaveInstallment" class="form-label">قسط اجازة بدون مرتب</label><input asp-for="UnpaidLeaveInstallment" type="number" step="0.01" class="form-control" /></div>
+                         <div class="col-md-4"><label asp-for="PreviousPeriodInstallment" class="form-label">قسط مدة سابقة</label><input asp-for="PreviousPeriodInstallment" type="number" step="0.01" class="form-control" /></div>
+                         <div class="col-md-4"><label asp-for="ReplacementInstallment" class="form-label">قسط استبدال</label><input asp-for="ReplacementInstallment" type="number" step="0.01" class="form-control" /></div>
+                         <div class="col-md-6"><label asp-for="RevenueDeduction" class="form-label">استقطاع لحساب الإيرادات</label><input asp-for="RevenueDeduction" type="number" step="0.01" class="form-control" /></div>
+                         <div class="col-md-6"><label asp-for="CreditorsDeduction" class="form-label">استقطاع لحساب دائنون</label><input asp-for="CreditorsDeduction" type="number" step="0.01" class="form-control" /></div>
+                    </div>
+                </div>
+
+                 <!-- ======== 4. التطوير والتقييم ======== -->
+                <div class="tab-pane fade" id="dev-info" role="tabpanel">
+                   <div class="row g-3">
+                       <div class="col-12"><label asp-for="TrainingCourses" class="form-label">الدورات التدريبية</label><textarea asp-for="TrainingCourses" class="form-control" rows="3"></textarea></div>
+                       <div class="col-12"><label asp-for="PreviousJobs" class="form-label">الوظائف السابقة</label><textarea asp-for="PreviousJobs" class="form-control" rows="3"></textarea></div>
+                       <div class="col-12"><label asp-for="Achievements" class="form-label">أهم الإنجازات</label><textarea asp-for="Achievements" class="form-control" rows="3"></textarea></div>
+                       <div class="col-md-6"><label asp-for="LastPerformanceReport" class="form-label">آخر تقرير كفاءة</label><input asp-for="LastPerformanceReport" class="form-control" /></div>
+                       <div class="col-md-6"><label asp-for="AppreciationNotes" class="form-label">شكر وتقدير</label><input asp-for="AppreciationNotes" class="form-control" /></div>
+                   </div>
+                </div>
+
+                 <!-- ======== 5. المرفقات ======== -->
+                <div class="tab-pane fade" id="attachments" role="tabpanel">
+                    <div class="mb-3">
+                        <label for="employee-attachments" class="form-label">رفع مرفقات</label>
+                        <!-- اسم الحقل 'attachments' يجب أن يطابق اسم الـ parameter في الـ Controller -->
+                        <input class="form-control" type="file" name="attachments" id="employee-attachments" multiple>
+                        <div class="form-text">
+                            يمكنك اختيار أكثر من ملف مثل السيرة الذاتية، الشهادات، صورة بطاقة الرقم القومي، إلخ.
+                        </div>
+                    </div>
+                    <!-- يمكنك إضافة قسم هنا لعرض المرفقات الموجودة بالفعل في صفحة التعديل لاحقاً -->
+                </div>
+            </div>
+
+            <!-- زر الحفظ -->
+            <div class="mt-4 pt-3 border-top text-end">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bx bx-save me-1"></i> حفظ ملف الموظف
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

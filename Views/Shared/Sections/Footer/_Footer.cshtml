@@ -1,0 +1,21 @@
+@{
+  TempData.Keep();
+  ViewData["containerNav"] = (ViewData["containerNav"] ??= "container-fluid");
+}
+
+<!-- تذييل الصفحة -->
+<footer class="content-footer footer bg-footer-theme">
+  <div class="@ViewData["containerNav"]">
+    <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+      <div class="mb-2 mb-md-0 text-center text-md-start">
+        &#169;
+        <script>
+          document.write(new Date().getFullYear());
+        </script>
+        ، تم التطوير بكل ❤️ بواسطة
+        إدارة التحول الرقمي - محافظة كفر الشيخ
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- /تذييل الصفحة -->

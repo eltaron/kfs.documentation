@@ -1,0 +1,98 @@
+@{
+  TempData.Keep();
+  string? currentPage = ViewContext.HttpContext.Request.Path;
+  string? area = ViewContext.RouteData.Values["area"]?.ToString();
+}
+
+<!-- Menu -->
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+
+  <div class="app-brand demo">
+    <a asp-area="" asp-controller="Dashboards" asp-action="Index" class="app-brand-link">
+      <span class="app-brand-logo demo">
+        <img src="~/img/logo.gif" alt="Logo" width="50" />
+      </span>
+      <span class="app-brand-text text-primary demo menu-text fw-bold ms-2">نظام DMS</span>
+    </a>
+
+    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+      <i class="bx bx-chevron-left bx-sm align-middle"></i>
+    </a>
+  </div>
+
+  <div class="menu-inner-shadow"></div>
+
+  <ul class="menu-inner py-1">
+    <!-- لوحة التحكم (مرئية للجميع) -->
+    <li class='menu-item@(currentPage.EndsWith("/") || currentPage.ToLower().StartsWith("/dashboards") ? " active" : "")'>
+      <a asp-area="" asp-controller="Dashboards" asp-action="Index" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-home-circle"></i>
+        <div data-i18n="Dashboards">لوحة التحكم</div>
+      </a>
+    </li>
+
+    <!-- ======================= قسم شؤون الموظفين ======================= -->
+    <li class="menu-header small text-uppercase">
+      <span class="menu-header-text">شؤون الموظفين</span>
+    </li>
+
+    <!-- == روابط للمديرين (Admin & HR Manager) == -->
+    @if (User.IsInRole("Admin") || User.IsInRole("HRManager"))
+    {
+      <!-- إدارة الموظفين -->
+      <li class='menu-item@(currentPage.ToLower().StartsWith("/employees") ? " active" : "")'>
+        <a asp-area="" asp-controller="Employees" asp-action="Index" class="menu-link">
+          <i class="menu-icon tf-icons bx bx-user"></i>
+          <div data-i18n="Employees">إدارة الموظفين</div>
+        </a>
+      </li>
+    }
+
+    <!-- ======================= قسم الإعدادات (للـ Admin فقط) ======================= -->
+    @if (User.IsInRole("Admin"))
+    {
+      <li class="menu-header small text-uppercase"><span class="menu-header-text">الإعدادات</span></li>
+
+      <!-- إدارة الهيكل التنظيمي -->
+      <li class='menu-item@(currentPage.ToLower().StartsWith("/departments") || currentPage.ToLower().StartsWith("/jobtitles") ? " active open" : "")'>
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+          <i class="menu-icon tf-icons bx bx-sitemap"></i>
+          <div data-i18n="Organization">الهيكل التنظيمي</div>
+        </a>
+        <ul class="menu-sub">
+          <li class='menu-item@(currentPage.ToLower().StartsWith("/departments") ? " active" : "")'>
+            <a asp-area="" asp-controller="Departments" asp-action="Index" class="menu-link">
+              <div>الإدارات</div>
+            </a>
+          </li>
+          <li class='menu-item@(currentPage.ToLower().StartsWith("/jobtitles") ? " active" : "")'>
+            <a asp-area="" asp-controller="JobTitles" asp-action="Index" class="menu-link">
+              <div>المسميات الوظيفية</div>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- إدارة النظام -->
+      <li class='menu-item@(currentPage.ToLower().StartsWith("/users") || currentPage.ToLower().StartsWith("/roles") ? " active open" : "")'>
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+          <i class="menu-icon tf-icons bx bx-cog"></i>
+          <div data-i18n="System">إدارة النظام</div>
+        </a>
+        <ul class="menu-sub">
+          <li class='menu-item@(currentPage.ToLower().StartsWith("/users") ? " active" : "")'>
+            <a asp-area="" asp-controller="Users" asp-action="Index" class="menu-link">
+              <div>المستخدمين</div>
+            </a>
+          </li>
+          <li class='menu-item@(currentPage.ToLower().StartsWith("/roles") ? " active" : "")'>
+            <a asp-area="" asp-controller="Roles" asp-action="Index" class="menu-link">
+              <div>الأدوار والصلاحيات</div>
+            </a>
+          </li>
+        </ul>
+      </li>
+    }
+  </ul>
+</aside>
+<!-- / Menu -->

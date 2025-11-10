@@ -1,0 +1,69 @@
+@model AspnetCoreMvcFull.ViewModels.EditUserViewModel
+
+@{
+  ViewData["Title"] = "تعديل المستخدم";
+}
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">تعديل بيانات المستخدم: <strong>@Model.UserName</strong></h4>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bx bx-arrow-back me-1"></i> رجوع</a>
+  </div>
+
+  <div class="card-body">
+    <form asp-action="Edit" method="post">
+      <input type="hidden" asp-for="Id" />
+      <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label asp-for="UserName"></label>
+            <input asp-for="UserName" class="form-control" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+          </div>
+          <div class="mb-3">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+          </div>
+          <div class="mb-3">
+            <label asp-for="NewPassword"></label>
+            <input asp-for="NewPassword" class="form-control" />
+            <small class="form-text text-muted">اتركه فارغاً إذا لم ترغب في تغيير كلمة المرور.</small>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label">الصلاحيات (الأدوار)</label>
+            <select asp-for="SelectedRoles" asp-items="Model.AllRoles" class="form-select" multiple="multiple">
+              <!-- الخيارات ستأتي من asp-items -->
+            </select>
+            <small class="form-text text-muted">يمكنك اختيار أكثر من صلاحية بالضغط على Ctrl + Click.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-top text-end">
+        <button type="submit" class="btn btn-success">
+          <i class="bx bx-save me-1"></i> حفظ التعديلات
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+  @*
+    For a better Multi-Select experience, you can add Select2 library.
+    1. Add Select2 CSS in _Layout.cshtml <head>
+    2. Add Select2 JS in _Layout.cshtml before </body>
+    3. Add the following script block:
+    <script>
+        $(document).ready(function() {
+            $('#SelectedRoles').select2();
+        });
+    </script>
+  *@
+}

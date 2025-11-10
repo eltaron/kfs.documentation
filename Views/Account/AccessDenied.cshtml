@@ -1,0 +1,24 @@
+@{
+  ViewData["Title"] = "الوصول مرفوض";
+}
+
+<div class="container-fluid container-p-y">
+  <div class="card">
+    <div class="card-body text-center">
+      <h1 class="card-title text-danger">الوصول مرفوض (Error 403)</h1>
+      <p class="lead">
+        ليس لديك الصلاحيات اللازمة للوصول إلى هذه الصفحة.
+      </p>
+      <p>
+        قد تكون هذه الصفحة مخصصة لدور وظيفي مختلف (مثل "موظف" أو "مدير").
+        <br>
+        إذا كنت تعتقد أن هذا خطأ، يرجى التواصل مع مدير النظام.
+      </p>
+      <hr>
+      <a asp-controller="Dashboards" asp-action="Index" class="btn btn-primary me-2">
+        <i class="bx bx-home-circle me-1"></i> العودة إلى لوحة التحكم
+      </a>
+      <a asp-controller="Auth" asp-action="Logout" class="btn btn-outline-secondary">تسجيل الخروج</a>
+    </div>
+  </div>
+</div>
